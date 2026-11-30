@@ -390,21 +390,5 @@ document.addEventListener('keydown',function(e){
   setTimeout(bind,1500);
 })();
 </script>
-<script>
-(function(){
-  var form=document.querySelector('form');
-  if(!form) return;
-  if(form.getAttribute('onsubmit')) return;
-  if(form.querySelector('[onclick*="sendWA"]')) return;
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(typeof sendWA==='function'){ sendWA(); }
-    else{
-      window.open('https://wa.me/79183811641','_blank');
-      alert('Открываем WhatsApp — напишите нам туда, заявка дойдёт.');
-    }
-  });
-})();
-</script>  
 </body>
 </html>
