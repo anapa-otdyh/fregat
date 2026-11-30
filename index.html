@@ -261,6 +261,7 @@ var FB = {"room1.jpg":data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53
     <div class="cnt">
       <ul>
         <li><span class="lbl">Адрес</span> г. Анапа, п. Джемете, ул. Пограничная, 6</li>
+        <li><span class="lbl">Телефон</span> <a href="tel:+79183811641">+7 (918) 381-16-41</a></li>
         <li><span class="lbl">Телефон</span> <a href="tel:+79883481693">+7 (988) 348-16-93</a></li>
         <li><span class="lbl">Мессенджеры</span></li>
       </ul>
@@ -302,7 +303,7 @@ function sendWA(){
 Даты: '+d+'
 Номер: '+r+'
 Гостей: '+g;
-  fetch('https://formspree.io/f/XXXXXXX',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:n,phone:p,dates:d,room:r,guests:g})});
+  fetch('https://formspree.io/f/myewvdbl',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:n,phone:p,dates:d,room:r,guests:g})});
   window.open('https://wa.me/79183811641?text='+encodeURIComponent(msg),'_blank');
   alert('Заявка отправлена! Мы скоро с вами свяжемся.');
 }
