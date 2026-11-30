@@ -99,6 +99,8 @@ var FB = {"room1.jpg":data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53
     <div class="hdr-btns">
       <a class="btn btn-max" href="https://max.ru/u/f9LHodD0cOJtOnq2523i5shW6lnY6ShCVJSZMKT1GylDBrMj1-jdK3fOXYM" target="_blank">Макс</a>
       <a class="btn btn-wa" href="https://wa.me/79183811641" target="_blank">WhatsApp</a>
+      <a href="tel:+79183811641">+7 (918) 381-16-41</a>
+      <a href="tel:+79883481693">+7 (988) 348-16-93</a>
     </div>
   </div>
 </header>
@@ -333,6 +335,67 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowRight')next();
   if(e.key==='ArrowLeft')prev();
 });
+</script>
+<script>
+(function(){
+  var gallery=[], idx=0, box, big, cap;
+  function collect(){
+    gallery=[];
+    document.querySelectorAll('img').forEach(function(el){ gallery.push(el); });
+    document.querySelectorAll('div,li,a').forEach(function(el){
+      if(el.dataset && el.dataset.imgs){ el.dataset.imgs.split(',').forEach(function(s){ gallery.push({bg:s.trim()}); }); }
+      else if(el.style.backgroundImage && el.style.backgroundImage.indexOf('url')>-1){
+        gallery.push({bg:el.style.backgroundImage.slice(4,-1).replace(/["']/g,'')});
+      }
+    });
+  }
+  function show(n){
+    idx=(n+gallery.length)%gallery.length;
+    var it=gallery[idx];
+    if(it.src){ big.src=it.src; } else { big.src=it.bg; }
+    cap.textContent=(idx+1)+' из '+gallery.length;
+    box.style.display='flex';
+  }
+  box=document.createElement('div');
+  box.style.cssText='position:fixed;inset:0;background:rgba(10,18,30,.92);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column';
+  big=document.createElement('img');
+  big.style.cssText='max-width:92%;max-height:82%;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6)';
+  cap=document.createElement('div');
+  cap.style.cssText='color:#fff;margin-top:12px;font-family:Arial,sans-serif;font-size:15px';
+  var l=document.createElement('button'); l.textContent='\u2039';
+  var r=document.createElement('button'); r.textContent='\u203A';
+  var x=document.createElement('button'); x.textContent='\u00D7';
+  var bs='position:absolute;background:#c8a35a;color:#0b1a2b;border:none;font-size:26px;width:48px;height:48px;border-radius:50%;cursor:pointer;font-weight:bold';
+  l.style.cssText=bs+';left:12px;top:50%'; r.style.cssText=bs+';right:12px;top:50%'; x.style.cssText=bs+';right:12px;top:12px';
+  l.onclick=function(){show(idx-1)}; r.onclick=function(){show(idx+1)}; x.onclick=function(){box.style.display='none'};
+  box.appendChild(big); box.appendChild(cap); box.appendChild(l); box.appendChild(r); box.appendChild(x);
+  document.body.appendChild(box);
+  box.onclick=function(e){ if(e.target===box) box.style.display='none' };
+  document.addEventListener('keydown',function(e){
+    if(box.style.display!=='flex') return;
+    if(e.key==='Escape') box.style.display='none';
+    if(e.key==='ArrowLeft') show(idx-1);
+    if(e.key==='ArrowRight') show(idx+1);
+  });
+  function bind(){
+    collect();
+    gallery.forEach(function(it,i){
+      var el=it.src||it instanceof Element ? it : null;
+      var target = it instanceof Element ? it : document.querySelectorAll('[data-imgs],[style*="background-image"]')[i];
+      if(!target) return;
+      target.style.cursor='pointer';
+      if(!target.dataset.gal){
+        target.dataset.gal='1';
+        target.addEventListener('click',function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          show(gallery.indexOf(it));
+        });
+      }
+    });
+  }
+  bind();
+  setTimeout(bind,1500);
+})();
 </script>
 </body>
 </html>
