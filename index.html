@@ -292,17 +292,12 @@ var FB = {"room1.jpg":data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53
 <script>
 function sendWA(){
   var n=document.getElementById('f_name').value||'—';
-  var p=document.getElementById('f_phone').value||'';
+  var p=document.getElementById('f_phone').value||'—';
   var d=document.getElementById('f_dates').value||'—';
   var r=document.getElementById('f_room').value||'—';
   var g=document.getElementById('f_guests').value||'—';
-  if(!p.trim()){alert('Пожалуйста, укажите телефон');return;}
-  var msg='Здравствуйте! Заявка на бронирование.
-Имя: '+n+'
-Телефон: '+p+'
-Даты: '+d+'
-Номер: '+r+'
-Гостей: '+g;
+  if(p==='—'){alert('Пожалуйста, укажите телефон');return;}
+  var msg='Здравствуйте! Заявка на бронирование.\nИмя: '+n+'\nТелефон: '+p+'\nДаты: '+d+'\nНомер: '+r+'\nГостей: '+g;
   fetch('https://formspree.io/f/myewvdbl',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:n,phone:p,dates:d,room:r,guests:g})});
   window.open('https://wa.me/79183811641?text='+encodeURIComponent(msg),'_blank');
   alert('Заявка отправлена! Мы скоро с вами свяжемся.');
